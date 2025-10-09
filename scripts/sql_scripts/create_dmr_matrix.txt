@@ -1,0 +1,34 @@
+DROP VIEW IF EXISTS similar_{dmr_table_name};
+DROP TABLE IF EXISTS {dmr_table_name};
+CREATE TABLE IF NOT EXISTS {dmr_table_name}(
+    NPDES_PERMIT_ID TEXT,
+    PERMIT_STATE TEXT,
+    MONITORING_PERIOD_END_DATE DATE, 
+    MONITORING_LOCATION_CODE TEXT,
+    NMBR_OF_REPORT INTEGER,
+    PERM_FEATURE_NMBR TEXT, 
+    PERM_FEATURE_TYPE_CODE TEXT, 
+    NMBR_OF_SUBMISSION INTEGER,
+    submission_origin TEXT, 
+    lab_name TEXT, 
+    identification_source TEXT,
+    dmr_submission_id INTEGER,
+    required_params TEXT,
+    reported_params TEXT,
+    DMR_data TEXT, 
+    n_NA_params INTEGER,
+    n_params INTEGER,
+    n_value_params INTEGER, 
+    ttl_n_digits INTEGER,
+    individual_permit_flag INTEGER,
+    general_permit_flag INTEGER,
+    wastewater_permit_flag INTEGER,
+    stormwater_permit_flag INTEGER,
+    major_permit_flag INTEGER,
+    individual_or_general_permit_var TEXT,
+    wastewater_or_stormwater_permit_var TEXT,
+    state TEXT
+);
+
+
+

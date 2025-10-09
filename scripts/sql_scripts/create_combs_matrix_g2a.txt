@@ -1,0 +1,104 @@
+DROP TABLE IF EXISTS {group2a_combs_table_name};
+DROP TABLE IF EXISTS {group2a_results_table_name};
+CREATE TABLE IF NOT EXISTS {group2a_combs_table_name}(
+    combid INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    rowid INTEGER,
+    submission_origin TEXT,
+    lab_name TEXT,
+    PERMIT_STATE TEXT,
+    NPDES_PERMIT_ID TEXT,
+    similar_rowid INTEGER,
+    similar_submission_origin TEXT,
+    similar_lab_name TEXT,
+    similar_PERMIT_STATE TEXT,
+    similar_NPDES_PERMIT_ID TEXT,
+    n_NA_params INTEGER,
+    similar_n_NA_params INTEGER,
+    result_id INTEGER,
+    g1_rand_rn INTEGER,
+    g2_rand_rn INTEGER
+);
+
+WITH
+    d1 AS (SELECT 
+            rowid, 
+            submission_origin, 
+            lab_name,
+            PERMIT_STATE,
+            NPDES_PERMIT_ID,
+	    n_NA_params
+            FROM {dmr_table_name}),
+    d2 AS (SELECT 
+            PERMIT_STATE as similar_PERMIT_STATE,
+            rowid as similar_rowid, 
+            submission_origin as similar_submission_origin, 
+            lab_name as similar_lab_name,
+	    n_NA_params as similar_n_NA_params,
+            NPDES_PERMIT_ID as similar_NPDES_PERMIT_ID 
+            FROM {dmr_table_name})
+INSERT INTO {group2a_combs_table_name} (
+        rowid, 
+        submission_origin, 
+        lab_name, 
+        PERMIT_STATE,
+        NPDES_PERMIT_ID,
+        similar_rowid,
+        similar_submission_origin,
+        similar_lab_name,
+        similar_PERMIT_STATE,
+        similar_NPDES_PERMIT_ID,
+	    n_NA_params,
+	    similar_n_NA_params,
+        g1_rand_rn,
+        g2_rand_rn)
+SELECT
+        rowid, 
+        submission_origin, 
+        lab_name, 
+        PERMIT_STATE,
+        NPDES_PERMIT_ID,
+        similar_rowid,
+        similar_submission_origin,
+        similar_lab_name,
+        similar_PERMIT_STATE,
+        similar_NPDES_PERMIT_ID,
+	    n_NA_params,
+	    similar_n_NA_params,
+        row_number() OVER (PARTITION BY npdes_permit_id, similar_npdes_permit_id ORDER BY RANDOM()) AS g1_rand_rn,  
+        row_number() OVER (PARTITION BY npdes_permit_id, similar_npdes_permit_id, lab_name, similar_lab_name ORDER BY RANDOM()) AS g2_rand_rn
+FROM d1 CROSS JOIN d2
+WHERE 
+    d1.PERMIT_STATE = d2.similar_PERMIT_STATE AND
+    ((d1.lab_name IS NOT NULL AND d2.similar_lab_name IS NULL) OR 
+    (d1.lab_name IS NULL AND d2.similar_lab_name IS NOT NULL) OR 
+    d1.lab_name != d2.similar_lab_name) AND
+    d1.NPDES_PERMIT_ID = d2.similar_NPDES_PERMIT_ID AND
+    d1.rowid < d2.similar_rowid; 
+
+
+CREATE INDEX ON {group2a_combs_table_name}(npdes_permit_id, similar_npdes_permit_id);
+CREATE INDEX ON {group2a_combs_table_name}(g1_rand_rn);
+CREATE INDEX ON {group2a_combs_table_name}(npdes_permit_id, similar_npdes_permit_id, lab_name, similar_lab_name);
+CREATE INDEX ON {group2a_combs_table_name}(g2_rand_rn);
+CREATE INDEX ON {group2a_combs_table_name}(PERMIT_STATE);
+CREATE INDEX ON {group2a_combs_table_name}(similar_PERMIT_STATE);
+CREATE INDEX ON {group2a_combs_table_name}(combid);
+
+CREATE TABLE IF NOT EXISTS {group2a_results_table_name}(combid INTEGER, 
+        rowid INTEGER, 
+        similar_rowid INTEGER, 
+        npdes_permit_id TEXT, 
+        similar_npdes_permit_id TEXT, 
+        permit_state TEXT, 
+        lab_name TEXT, 
+        similar_lab_name TEXT, 
+        n_shared_params INTEGER, 
+        max_n_relevant_chars INTEGER,
+        dist NUMERIC, 
+        min_n_na_params INTEGER, 
+        min_n_value_params INTEGER, 
+        max_n_value_params INTEGER, 
+        similarity NUMERIC, 
+        prop_params_shared NUMERIC);
+
+CREATE INDEX ON {group2a_results_table_name}(permit_state,n_shared_params);

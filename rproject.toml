@@ -1,0 +1,36 @@
+[project]
+name = "third_party_dmr"
+r_version = "4.3"
+
+repositories = [
+    {alias = "CRAN", url="http://cran.us.r-project.org"}
+]
+
+dependencies = [
+    "pacman",
+    "dplyr",
+    "doParallel",
+    "foreach",
+    "dbplyr",
+    "purrr",
+    "stringr",
+    "tidyr",
+    "readr",
+    "readxl",
+    "lubridate",
+    "here", 
+    "utils", 
+    "yaml",
+    "renv", 
+    "profvis", 
+    "vroom", 
+    "data.table", 
+    "dtplyr", 
+    "DBI", 
+    "tabulator", 
+    "openxlsx", 
+    "janitor", 
+    "bazar", 
+    "tibble",
+    "tidyfast"
+]

@@ -1,0 +1,76 @@
+DROP TABLE IF EXISTS {group1_results_table_name};
+CREATE TABLE IF NOT EXISTS {group1_results_table_name}(combid INTEGER,
+        rowid INTEGER, 
+        similar_rowid INTEGER, 
+        npdes_permit_id TEXT, 
+        similar_npdes_permit_id TEXT, 
+        permit_state TEXT, 
+        lab_name TEXT, 
+        similar_lab_name TEXT, 
+        n_shared_params INTEGER, 
+        max_n_relevant_chars INTEGER,
+        dist NUMERIC, 
+        min_n_na_params INTEGER, 
+        min_n_value_params INTEGER, 
+        max_n_value_params INTEGER, 
+        similarity NUMERIC, 
+        prop_params_shared NUMERIC);
+
+DROP TABLE IF EXISTS {group2_results_table_name};
+CREATE TABLE IF NOT EXISTS {group2_results_table_name}(combid INTEGER, 
+        rowid INTEGER, 
+        similar_rowid INTEGER, 
+        npdes_permit_id TEXT, 
+        similar_npdes_permit_id TEXT, 
+        permit_state TEXT, 
+        lab_name TEXT, 
+        similar_lab_name TEXT, 
+        n_shared_params INTEGER, 
+        max_n_relevant_chars INTEGER,
+        dist NUMERIC, 
+        min_n_na_params INTEGER, 
+        min_n_value_params INTEGER, 
+        max_n_value_params INTEGER, 
+        similarity NUMERIC, 
+        prop_params_shared NUMERIC);
+
+DROP TABLE IF EXISTS {group2a_results_table_name};
+CREATE TABLE IF NOT EXISTS {group2a_results_table_name}(combid INTEGER, 
+        rowid INTEGER, 
+        similar_rowid INTEGER, 
+        npdes_permit_id TEXT, 
+        similar_npdes_permit_id TEXT, 
+        permit_state TEXT, 
+        lab_name TEXT, 
+        similar_lab_name TEXT, 
+        n_shared_params INTEGER, 
+        max_n_relevant_chars INTEGER,
+        dist NUMERIC, 
+        min_n_na_params INTEGER, 
+        min_n_value_params INTEGER, 
+        max_n_value_params INTEGER, 
+        similarity NUMERIC, 
+        prop_params_shared NUMERIC);
+
+DROP TABLE IF EXISTS {group3_results_table_name};
+CREATE TABLE IF NOT EXISTS {group3_results_table_name}(combid INTEGER,
+        rowid INTEGER, 
+        similar_rowid INTEGER, 
+        npdes_permit_id TEXT, 
+        similar_npdes_permit_id TEXT, 
+        permit_state TEXT, 
+        lab_name TEXT, 
+        similar_lab_name TEXT, 
+        n_shared_params INTEGER, 
+        max_n_relevant_chars INTEGER,
+        dist NUMERIC, 
+        min_n_na_params INTEGER, 
+        min_n_value_params INTEGER, 
+        max_n_value_params INTEGER, 
+        similarity NUMERIC, 
+        prop_params_shared NUMERIC);
+
+CREATE INDEX ON {group3_results_table_name}(permit_state,n_shared_params);
+CREATE INDEX ON {group2a_results_table_name}(permit_state,n_shared_params);
+CREATE INDEX ON {group2_results_table_name}(permit_state,n_shared_params);
+CREATE INDEX ON {group1_results_table_name}(permit_state,n_shared_params);

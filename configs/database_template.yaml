@@ -1,0 +1,11 @@
+host: localhost
+port: 5432
+db: dmr-integrity
+user: #db user, set in the lc-r-2 psql/database console
+pass: # db pass
+use_tunnel: #True if on local, False if on LC-R
+ssh_host: lc-r-2.law.stanford.edu
+ssh_port: 5988
+local_port: 55550
+ssh_user: # your sunet id
+ssh_pass: # your sunet password

@@ -1,0 +1,26 @@
+DROP TABLE IF EXISTS {working_schema}.{mped_diff_table};
+create table IF NOT EXISTS {working_schema}.{mped_diff_table} as
+	with
+	month_diffs AS (
+    SELECT c.combid, d1.nmbr_of_submission,
+    ABS(
+		date_part('year', age(d2.monitoring_period_end_date, d1.monitoring_period_end_date)) * 12
+    	+ date_part('month', 
+			age(date_trunc('month',d2.monitoring_period_end_date), 
+			date_trunc('month',d1.monitoring_period_end_date))
+		)
+	) AS months_between
+    FROM {working_schema}.{results_table} c
+    JOIN {working_schema}.{dmr_table_name} d1 USING(rowid)
+    JOIN {working_schema}.{dmr_table_name} d2 ON c.similar_rowid = d2.rowid
+    where d1.nmbr_of_submission = d2.nmbr_of_submission
+	)
+	select combid,
+		case when months_between = 0 then 1 else 0 end as same_month,
+		case when months_between = 1 then 1 else 0 end as one_month,
+		case when months_between = 2 then 1 else 0 end as two_month,
+		case when months_between/nmbr_of_submission >= 0 and months_between/nmbr_of_submission < 1 then 1 else 0 end as same_period,
+		case when months_between/nmbr_of_submission >0 and months_between/nmbr_of_submission <= 1 then 1 else 0 end as one_period,
+		case when months_between/nmbr_of_submission >1 and months_between/nmbr_of_submission <= 2 then 1 else 0 end as two_period
+	from month_diffs;
+

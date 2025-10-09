@@ -1,0 +1,15 @@
+*.DS_Store
+*.Rhistory
+*.RData
+*__pycache__/
+# environment
+.venv
+.python-version
+renv
+rv/*
+rv/
+uv.lock
+rv.lock
+
+*.ipynb_checkpoints
+.vscode/

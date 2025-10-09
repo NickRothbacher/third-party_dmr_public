@@ -1,0 +1,39 @@
+ALTER TABLE {dmr_table_name} ADD COLUMN rowid SERIAL PRIMARY KEY;
+CREATE INDEX ON {dmr_table_name}(PERMIT_STATE);
+CREATE INDEX ON {dmr_table_name}(NPDES_PERMIT_ID);
+CREATE INDEX ON {dmr_table_name}(rowid);
+CREATE INDEX ON {dmr_table_name}(lab_name);
+
+CREATE VIEW similar_{dmr_table_name} AS
+SELECT 
+    rowid as similar_rowid,
+    NPDES_PERMIT_ID as similar_NPDES_PERMIT_ID,
+    PERMIT_STATE as similar_PERMIT_STATE,
+    MONITORING_PERIOD_END_DATE as similar_MONITORING_PERIOD_END_DATE, 
+    MONITORING_LOCATION_CODE as similar_MONITORING_LOCATION_CODE,
+    PERM_FEATURE_NMBR as similar_PERM_FEATURE_NMBR, 
+    PERM_FEATURE_TYPE_CODE as similar_PERM_FEATURE_TYPE_CODE, 
+    NMBR_OF_SUBMISSION as similar_NMBR_OF_SUBMISSION,
+    NMBR_OF_REPORT as similar_NMBR_OF_REPORT,
+    submission_origin as similar_submission_origin, 
+    lab_name as similar_lab_name, 
+    identification_source as similar_identification_source,
+    dmr_submission_id as similar_dmr_submission_id,
+    required_params as similar_required_params,
+    reported_params as similar_reported_params,
+    DMR_data as similar_DMR_data, 
+    n_NA_params as similar_n_NA_params,
+    n_params as similar_n_params,
+    n_value_params as similar_n_value_params, 
+    ttl_n_digits as similar_ttl_n_digits,
+    individual_permit_flag as similar_ndividual_permit_flag,
+    general_permit_flag as similar_general_permit_flag,
+    wastewater_permit_flag as similar_wastewater_permit_flag,
+    stormwater_permit_flag as similar_stormwater_permit_flag,
+    major_permit_flag as similar_major_permit_flag,
+    individual_or_general_permit_var as similar_individual_or_general_permit_var,
+    wastewater_or_stormwater_permit_var as similar_wastewater_or_stormwater_permit_var,
+    state as similar_state
+    FROM {dmr_table_name};
+
+

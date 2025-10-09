@@ -1,0 +1,120 @@
+---
+# This is an EXAMPLE configuration file. To run the pipeline on your own machine,
+# make a copy named 'config.yml' and then change the paths & settings as needed.
+
+# --------------------------------------------------
+# FILE PATHS
+
+# path to the third_party_dmr project repo, should be an absolute path
+project_directory: /path/to/project/repository/.../third_party_dmr
+
+# path to the directory that contains shared data (i.e., not produced locally during pipeline run), should be an absolute path
+shared_data_directory: /path/to/Google/Drive/folder/.../EPA/DMR Integrity/data
+
+#path where final DMR matrix data  and pipeline results are stored (ie processed/repeated_dmr_test) 
+output_directory: /path/to/outputs 
+
+# --------------------------------------------------
+# DATABASE CONFIGURATION
+
+#path to the database config containing your database logon credentials and ssh tunnel information (if logging on from outside lc-r-2)
+# should parse from the project root or be an absolute path
+database_config: /path/to/config.yml
+
+# name of the table on the PostgreSQL database that stores the DMR values matrix
+dmr_matrix_fn: dmr_matrix_1_10.csv #dmr matrix name in each state directory that we want to add to sql
+
+#stores some statistics about the DMR matrix data
+dmr_account_file: dmrs_accounting_1_10.csv 
+
+dmr_table_name: dmr_matrix_923 #target table name in sql
+
+#these names will be prefixed with the group number 1-5 when added to sql
+group_combs_name: xx_combs
+group_results_name: xx_res
+group_mped_diff: xx_mped_diffs
+
+#locations of the sql scripts to make the dmr matrix and combinations
+dmr_matrix_sql: scripts/sql_scripts/create_dmr_matrix.txt
+dmr_matrix_index_sql: scripts/sql_scripts/create_dmr_matrix_indices.txt
+group1_sql: scripts/sql_scripts/create_combs_matrix_g1.txt
+group2_sql: scripts/sql_scripts/create_combs_matrix_g2.txt
+group2a_sql: scripts/sql_scripts/create_combs_matrix_g2a.txt
+group3_sql: scripts/sql_scripts/create_combs_matrix_g3.txt
+group_res_sql: scripts/sql_scripts/create_res_matrix_no_45.txt
+mped_diff_sql: scripts/sql_scripts/create_mped_diffs.txt
+
+#--------------------------------------------------
+# PARAMETERS FOR PIPELINE RUN
+
+# states to include in run (as two-letter abbreviations)
+states:
+- AK
+- AR
+- CO
+- CT
+- DC
+- GA
+- HI
+- ID
+- IL
+- IN
+- KY
+- LA
+- ME
+- MD
+- MA
+- MS
+- MT
+- NE
+- NH
+- NM
+- NY
+- OR
+- PR
+- RI
+- SD
+- TN
+- TX
+- UT
+
+#--------------------------------------------------
+# ANALYSIS PARAMETERS: FILTERING DMRs
+
+# start and end date of analysis to filter DMRs to, operates on the monitoring period end date
+start_date: 12-21-2016 # defaults are typical values
+end_date: 12-31-2020
+
+# minimum number of nonzero values for a DMR to be included in the analysis
+min_values: 3
+# minimum number of detections for inclusion
+min_detects: 5
+# minimum number of parameters for inclusion
+min_parameters: 5
+
+# number of unique values each parameter will need to have to be allowed into analysis
+num_unique: 10 #paper value: 10
+#gini index value that the 
+gini: 1
+
+#filename to save permits with users we coded as uncertain to, these permits will be filtered
+uncertain_permits_file: uncertain_permits.csv
+uncertain_permits_table: 
+#--------------------------------------------------
+# ANALYSIS PARAMETERS: DMR COMPARISON
+
+#levenshtein similarity threshold for duplicates in final tables
+similarity_threshold: 0.95
+#number of parameters shared needed for DMR pairs to be compared for duplicates
+min_shared_params: 5
+#proportion of parameters shared needed for DMR pairs to be compared for duplicates
+prop_shared_params: 0.6
+
+#sample rate for plotting purposes
+pair_sample_rate: 0.1
+
+#whether to filter prospective pairs to only the same monitoring period or the next
+# a biproduct of this is that pairs will need to have the same reporting frequency to be compared
+consecutive_periods: true
+#whether to remove features that are internal to the facility (no external outfalls)
+remove_internal_features: false
